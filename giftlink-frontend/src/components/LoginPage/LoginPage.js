@@ -11,8 +11,28 @@ function LoginPage() {
 
     // insert code here to create handleLogin function and include console.log
         const handleLogin = async () => {
-        console.log("Inside handleLogin");
-	}
+    console.log("Inside handleLogin");
+
+    try {
+        const response = await fetch('http://localhost:5000/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
+
+        const data = await response.json();
+        console.log(data);
+
+    } catch (error) {
+        console.error('Login failed:', error);
+    }
+};
 
 
 		return (
